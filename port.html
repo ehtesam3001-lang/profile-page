@@ -1,0 +1,222 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;700&family=Lato:wght@300;400;700&display=swap');
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Lato',sans-serif;background:var(--color-background-tertiary);color:var(--color-text-primary);}
+.hero{background:var(--color-background-primary);border-bottom:0.5px solid var(--color-border-tertiary);padding:2rem 2.5rem;display:flex;align-items:center;gap:2rem;}
+.avatar{width:90px;height:90px;border-radius:50%;overflow:hidden;flex-shrink:0;border:2px solid #185FA5;background:#042C53;display:flex;align-items:center;justify-content:center;}
+.avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%;}
+.hero-text h1{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:var(--color-text-primary);}
+.hero-text p{font-size:13px;color:var(--color-text-secondary);margin-top:3px;font-weight:300;letter-spacing:0.4px;}
+.hero-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;}
+.badge{display:inline-block;font-size:11px;padding:3px 10px;border-radius:20px;font-weight:700;letter-spacing:0.6px;text-transform:uppercase;}
+.badge-blue{background:#E6F1FB;color:#0C447C;}
+.badge-green{background:#EAF3DE;color:#27500A;}
+.badge-amber{background:#FAEEDA;color:#633806;}
+.nav{display:flex;border-bottom:0.5px solid var(--color-border-tertiary);background:var(--color-background-primary);overflow-x:auto;}
+.nav-btn{padding:0.7rem 1.1rem;font-size:12px;font-weight:400;color:var(--color-text-secondary);background:none;border:none;cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;}
+.nav-btn.active{color:var(--color-text-primary);border-bottom:2px solid #185FA5;font-weight:700;}
+.nav-btn:hover{color:var(--color-text-primary);}
+.section{display:none;padding:1.75rem 2.5rem;}
+.section.active{display:block;}
+.sec-title{font-family:'Playfair Display',serif;font-size:17px;font-weight:500;margin-bottom:1.25rem;color:var(--color-text-primary);border-left:3px solid #185FA5;padding-left:10px;}
+.card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1.1rem 1.25rem;margin-bottom:0.85rem;}
+.card h3{font-size:14px;font-weight:700;color:var(--color-text-primary);margin-bottom:3px;}
+.card p{font-size:13px;color:var(--color-text-secondary);line-height:1.65;}
+.meta{font-size:11px;color:#185FA5;font-weight:700;letter-spacing:0.5px;text-transform:uppercase;margin-bottom:5px;}
+.meta-right{float:right;color:var(--color-text-secondary);font-weight:400;font-size:11px;text-transform:none;letter-spacing:0;}
+.info-row{display:flex;gap:8px;align-items:flex-start;margin-bottom:9px;}
+.info-label{font-size:12px;color:var(--color-text-secondary);min-width:85px;padding-top:1px;flex-shrink:0;}
+.info-val{font-size:13px;color:var(--color-text-primary);}
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:9px;}
+.skill-item{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:0.7rem 1rem;font-size:13px;color:var(--color-text-primary);}
+.skill-bar{height:3px;background:var(--color-border-tertiary);border-radius:2px;margin-top:7px;}
+.skill-fill{height:100%;border-radius:2px;background:#185FA5;}
+.bullet{font-size:13px;color:var(--color-text-secondary);line-height:1.8;padding-left:1rem;}
+.bullet li{margin-bottom:2px;}
+.result-row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:0.5px solid var(--color-border-tertiary);font-size:13px;}
+.result-row:last-child{border-bottom:none;}
+.result-label{color:var(--color-text-secondary);}
+.result-val{font-weight:700;color:var(--color-text-primary);}
+.highlight-card{background:#E6F1FB;border:0.5px solid #B5D4F4;border-radius:var(--border-radius-lg);padding:1rem 1.25rem;margin-bottom:0.85rem;}
+.highlight-card h3{font-size:14px;font-weight:700;color:#0C447C;}
+.highlight-card p{font-size:13px;color:#185FA5;margin-top:3px;line-height:1.6;}
+</style>
+
+<div class="hero">
+  <div class="avatar">
+    <img src="/mnt/user-data/uploads/1776879089475_WhatsApp_Image_2026-04-22_at_11_31_05_PM.jpeg" alt="Mohammad Ehtesam Uddin Ahmed" onerror="this.parentElement.innerHTML='<span style=\'font-family:Playfair Display,serif;font-size:22px;font-weight:700;color:#B5D4F4;\'>MEA</span>'"/>
+  </div>
+  <div class="hero-text">
+    <h1>Mohammad Ehtesam Uddin Ahmed</h1>
+    <p>BSc in Naval Architecture &amp; Marine Engineering ·NAME</p>
+    <div class="hero-meta">
+      <span class="badge badge-blue">MIST, Dhaka</span>
+      <span class="badge badge-amber">Campus Ambassador</span>
+    </div>
+  </div>
+</div>
+
+<nav class="nav">
+  <button class="nav-btn active" onclick="showTab('about',this)">About</button>
+  <button class="nav-btn" onclick="showTab('education',this)">Education</button>
+  <button class="nav-btn" onclick="showTab('skills',this)">Skills</button>
+  <button class="nav-btn" onclick="showTab('activities',this)">Activities</button>
+  <button class="nav-btn" onclick="showTab('results',this)">Results</button>
+  <button class="nav-btn" onclick="showTab('contact',this)">Contact</button>
+</nav>
+
+<div id="about" class="section active">
+  <p class="sec-title">Profile</p>
+  <div class="card">
+    <p>A motivated and adaptable individual with strong teamwork, leadership, and problem-solving abilities. Experienced in volunteering, discipline management, and awareness campaigns, with a passion for engineering, social service, and innovation. Currently pursuing BSc in Naval Architecture &amp; Marine Engineering at MIST.</p>
+  </div>
+  <p class="sec-title">Quick info</p>
+  <div class="card">
+    <div class="info-row"><span class="info-label">Institution</span><span class="info-val">Military Institute of Science &amp; Technology (MIST), Dhaka</span></div>
+    <div class="info-row"><span class="info-label">Department</span><span class="info-val">Naval Architecture &amp; Marine Engineering (NAME)</span></div>
+    <div class="info-row"><span class="info-label">Email</span><span class="info-val" style="color:#185FA5;">ehtesam3001@gmail.com</span></div>
+    <div class="info-row"><span class="info-label">Phone</span><span class="info-val">+8801770602297</span></div>
+    <div class="info-row"><span class="info-label">Languages</span><span class="info-val">English, Bengali</span></div>
+  </div>
+</div>
+
+<div id="education" class="section">
+  <p class="sec-title">Education</p>
+  <div class="card">
+    <div class="meta">2025 – Present</div>
+    <h3>BSc in Naval Architecture &amp; Marine Engineering</h3>
+    <p>Military Institute of Science &amp; Technology (MIST), Dhaka</p>
+  </div>
+  <div class="card">
+    <div class="meta">2022 – 2024</div>
+    <h3>Higher Secondary Certificate (HSC)</h3>
+    <p>Milestone College · GPA 5.00 / 5.00</p>
+  </div>
+  <div class="card">
+    <div class="meta">2020 – 2022</div>
+    <h3>Secondary School Certificate (SSC)</h3>
+    <p>Milestone College · GPA 5.00 / 5.00</p>
+  </div>
+  <p class="sec-title">Short courses &amp; achievements</p>
+  <div class="card">
+    <ul class="bullet">
+      <li>Short Course on MS Word and Report Writing — Certificate of Completion</li>
+      <li>Prize Recipient — "আমার ভাবনায় MIST" Writing Competition, MIST</li>
+    </ul>
+  </div>
+</div>
+
+<div id="skills" class="section">
+  <p class="sec-title">Technical skills</p>
+  <div class="skills-grid">
+    <div class="skill-item">C Programming<div class="skill-bar"><div class="skill-fill" style="width:80%"></div></div></div>
+    <div class="skill-item">C++ Programming<div class="skill-bar"><div class="skill-fill" style="width:65%"></div></div></div>
+    <div class="skill-item">MS Word<div class="skill-bar"><div class="skill-fill" style="width:70%"></div></div></div>
+    <div class="skill-item">Report Writing<div class="skill-bar"><div class="skill-fill" style="width:55%"></div></div></div>
+  </div>
+  <p class="sec-title" style="margin-top:1.5rem;">Soft skills</p>
+  <div class="skills-grid">
+    <div class="skill-item">Leadership<div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div></div>
+    <div class="skill-item">Communication<div class="skill-bar"><div class="skill-fill" style="width:88%"></div></div></div>
+    <div class="skill-item">Critical Thinking<div class="skill-bar"><div class="skill-fill" style="width:82%"></div></div></div>
+    <div class="skill-item">Teamwork<div class="skill-bar"><div class="skill-fill" style="width:92%"></div></div></div>
+  </div>
+</div>
+
+<div id="activities" class="section">
+  <p class="sec-title">Competitions &amp; achievements</p>
+  <div class="highlight-card">
+    <div class="meta" style="color:#185FA5;">2025 · Team AURA-X</div>
+    <h3>Intro to Space Robotics Competition</h3>
+    <p>Ranked 6th place · Score: 9.4883 / 10 · Team name: AURA-X</p>
+  </div>
+  <div class="card">
+    <div class="meta">2025 – Present <span class="meta-right">Campus Ambassador</span></div>
+    <h3>English Olympiad</h3>
+    <p>Currently serving as Campus Ambassador for the English Olympiad.</p>
+  </div>
+  <div class="card">
+    <div class="meta">2024</div>
+    <h3>English Olympiad Participation</h3>
+    <p>Participated in the national-level English Olympiad competition.</p>
+  </div>
+  <div class="card">
+    <div class="meta">2025</div>
+    <h3>Intra Business Case Competition</h3>
+    <p>Participated in the intra-university business case competition at MIST.</p>
+  </div>
+  <div class="card">
+    <div class="meta">2025</div>
+    <h3>NavArch Quiz Competition</h3>
+    <p>Participated in the Naval Architecture quiz competition at MIST.</p>
+  </div>
+  <p class="sec-title">Extra-curricular</p>
+  <div class="card">
+    <div class="meta">2025 – Present</div>
+    <h3>MIST Readers Club &amp; Innovation Club</h3>
+    <p>General Member</p>
+  </div>
+  <div class="card">
+    <div class="meta">2025 – Present</div>
+    <h3>MAVIROV Project — Mechanical Team</h3>
+    <p>Active member of the mechanical team working on the MAVIROV underwater robotics project.</p>
+  </div>
+  <div class="card">
+    <div class="meta">2023 – 2024</div>
+    <h3>BNCC Cadet</h3>
+    <ul class="bullet">
+      <li>Attended BNCC Battalion Camp</li>
+      <li>Participated in social awareness and discipline activities</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="meta">2023 – 2024</div>
+    <h3>Volunteering &amp; Event Leadership</h3>
+    <ul class="bullet">
+      <li>Patrolling Head — Fresher's Reception Party (10,000+ students &amp; teachers)</li>
+      <li>Traffic control during July Movement</li>
+      <li>Graffiti during July Movement</li>
+      <li>Fundraising for flood-affected areas</li>
+      <li>Dengue awareness campaign (2023)</li>
+    </ul>
+  </div>
+</div>
+
+<div id="results" class="section">
+  <p class="sec-title">Academic results</p>
+  <div class="card">
+    <div class="result-row"><span class="result-label">HSC — Milestone College</span><span class="result-val">GPA 5.00 / 5.00</span></div>
+    <div class="result-row"><span class="result-label">SSC — Milestone College</span><span class="result-val">GPA 5.00 / 5.00</span></div>
+    <div class="result-row"><span class="result-label">BSc — MIST (ongoing)</span><span class="result-val">To be updated</span></div>
+  </div>
+  <p class="sec-title">Competition results</p>
+  <div class="card">
+    <div class="result-row"><span class="result-label">Intro to Space Robotics · Team AURA-X</span><span class="result-val">6th · 9.4883/10</span></div>
+  </div>
+</div>
+
+<div id="contact" class="section">
+  <p class="sec-title">Contact</p>
+  <div class="card">
+    <div class="info-row"><span class="info-label">Email</span><span class="info-val" style="color:#185FA5;">ehtesam3001@gmail.com</span></div>
+    <div class="info-row"><span class="info-label">Phone</span><span class="info-val">+8801770602297</span></div>
+    <div class="info-row"><span class="info-label">Institution</span><span class="info-val">MIST, Dhaka</span></div>
+    <div class="info-row"><span class="info-label">Department</span><span class="info-val">Naval Architecture &amp; Marine Engineering</span></div>
+  </div>
+  <p class="sec-title">Reference</p>
+  <div class="card">
+    <h3>MD. Imteaz Uddin Ahmed</h3>
+    <p>VP and Chief Manager — Trust Bank</p>
+    <p style="color:#185FA5;margin-top:4px;">+01711422668</p>
+  </div>
+</div>
+
+<script>
+function showTab(id,btn){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
